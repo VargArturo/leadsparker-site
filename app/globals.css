@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0b0b0c;
+  --color-muted: #5c5b57;
+  --color-panel: #f3f2ed;
+  --color-rule: #e3e1d9;
+  --color-sun: #ffd02b;
+  --color-royal: #2b50ee;
+  --color-royal-deep: #1631ae;
+  --color-wash: #ecf1ff;
+  --color-leaf: #0d7a3e;
+
+  --font-sans: var(--font-body), Arial, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
+
+  /* Two radii only: panels and controls. */
+  --radius-panel: 1.75rem;
+  --radius-control: 0.625rem;
+
+  --animate-marquee: marquee var(--marquee-duration, 90s) linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgb(11 11 12 / 0.6);
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
